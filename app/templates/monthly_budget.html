@@ -1,0 +1,77 @@
+{% extends 'master.html' %}
+{% block title %}Monthly Budgets - Smart Spend{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/monthly_budget.css') }}">
+{% endblock %}
+
+{% block content %}
+
+
+    <!-- Budget Form -->
+    <div class="budget-form">
+        <h2>Set Your Monthly Budget</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.category.label }}
+                {{ form.category(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.amount.label }}
+                {{ form.amount(class="form-control") }}
+            </div>
+            {{ form.submit(class="btn") }}
+        </form>
+    </div>
+
+
+
+
+    <!-- Show Budgets -->
+ <div class="show-budget">
+    <div class="export-buttons">
+        <form action="{{ url_for('monthly_bp.current_monthly_budgets') }}">
+            <button type="submit" class="btn">Export PDF</button>
+        </form>
+    </div>
+
+    <h3>Current Monthly Budgets</h3>
+
+    {% if budget_data %}
+        <div class="budget-grid">
+            {% for b in budget_data %}
+            <div class="budget-item">
+                <p><strong>Date:</strong> {{ b.month }} / {{ b.year }}</p>
+                <p><strong>Category:</strong> {{ b.category }}</p>
+                <p><strong>Budget:</strong> Rs {{ b.budget }}</p>
+                <p><strong>Spent:</strong> Rs {{ b.spent }}</p>
+                <p><strong>Remaining:</strong> Rs {{ b.remaining }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            {% if budgets.has_prev %}
+                <a href="{{ url_for('monthly_bp.monthly', page=budgets.prev_num) }}">&laquo; Prev</a>
+            {% endif %}
+
+            <span>Page {{ budgets.page }} of {{ budgets.pages }}</span>
+
+            {% if budgets.has_next %}
+                <a href="{{ url_for('monthly_bp.monthly', page=budgets.next_num) }}">Next &raquo;</a>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <p>No budgets set yet.</p>
+    {% endif %}
+
+
+
+
+ <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+

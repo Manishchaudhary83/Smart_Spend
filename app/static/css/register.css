@@ -1,0 +1,259 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  position: relative;
+  background-color: #f0f4f8;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('{{ url_for("static", filename="images/background 1.png") }}');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.register-container {
+  display: flex;
+  max-width: 950px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  height: auto;
+  margin: 20px auto;
+  background: #ffffff;
+}
+
+.register-left {
+  flex: 1;
+  color: #1f2a37;
+  padding: 25px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, #E3F2FD 0%, #B2DFDB 100%);
+}
+
+.register-left h1 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.register-left p {
+  font-size: 1rem;
+  margin: 5px 0;
+  color: #374151;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.register-right {
+  flex: 1;
+  background: #ffffff;
+  padding: 25px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(0,0,0,0.1);
+}
+
+.register-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1f2a37;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #059669;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(5,150,105,0.15);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: #047857;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.login-link a {
+  color: #000000;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.login-link a:hover {
+   color: #047857;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Flash Messages */
+.flash {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.flash-danger {
+  color: #b91c1c;
+  background-color: #fee2e2;
+  border-color: #f44336;
+  box-shadow: 0 2px 6px rgba(184, 28, 28, 0.2);
+}
+
+.flash-success {
+  color: #065f46;
+  background-color: #d1fae5;
+  border-color: #4CAF50;
+  box-shadow: 0 2px 6px rgba(4, 123, 87, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 764px) {
+  .register-container {
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+  }
+
+  .register-left,
+  .register-right {
+    flex: none;
+    width: 90%;
+    max-width: 90%;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 0 auto 20px auto;
+  }
+
+  .register-left h1 {
+    font-size: 1.5rem;
+  }
+
+  .register-left p {
+    font-size: 0.95rem;
+  }
+
+  .register-right {
+    padding: 20px;
+  }
+
+  .register-title {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+  }
+
+  .form-input {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .btn-submit {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .register-left h1 {
+    font-size: 1.4rem;
+  }
+
+  .register-left p {
+    font-size: 0.85rem;
+  }
+
+  .register-title {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+
+  .form-input {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .btn-submit {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}

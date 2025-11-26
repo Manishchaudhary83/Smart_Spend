@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reset_request.css') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/x-icon">
+  <title>Reset Request -Smart Spend</title>
+</head>
+<body>
+  
+
+<div class="reset-container">
+  <div class="reset-box">
+    <h2 class="reset-title">Forgot Password</h2>
+    <p class="reset-subtitle">Enter your email to reset your password</p>
+
+    <div class="flash-message">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <form method="POST" class="reset-form">
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-input") }}
+        {% if form.email.errors %}
+          <ul class="error-list">
+            {% for error in form.email.errors %}
+              <li class="error">{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.submit(class="btn-submit", value="Send Reset Link") }}
+      </div>
+      <a href="{{ url_for('transaction_bp.transaction') }}" class="back-btn">Back</a>
+
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>
+

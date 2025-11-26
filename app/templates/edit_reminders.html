@@ -1,0 +1,57 @@
+{% extends 'master.html' %}
+    {% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/edit_reminders.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/x-icon">
+    {% endblock %}
+    {% block content%}
+
+<div class="form-container">
+
+    <!-- Flash Messages -->
+    <div class="flash-message">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Edit Form -->
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.reminder_type.label(class="form-label") }}
+            {{ form.reminder_type(class="form-input") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.category.label(class="form-label") }}
+            {{ form.category(class="form-input") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.due_date.label(class="form-label") }}
+            {{ form.due_date(class="form-input") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.time.label(class="form-label") }}
+            {{ form.time(class="form-input") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.amount.label(class="form-label") }}
+            {{ form.amount(class="form-input") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.submit(class="btn-submit") }}
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

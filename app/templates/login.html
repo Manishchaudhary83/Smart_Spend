@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/x-icon">
+</head>
+<body>
+    
+
+<div class="login-container">
+    <!-- Left Info Section -->
+    <div class="login-left">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Smart Spent Logo">
+            <h2>SMART SPENT</h2>
+        </div>
+        <h1>Welcome to Smart Spent</h1>
+        <p>Where smart choices lead to real savings.</p>
+        <p>
+            Sign in to take control of your money with easy tools that help you save more every day.
+        </p>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="login-right">
+        <h1 class="login-title">Welcome Back</h1>
+        <p class="subtitle">Sign in to your Smart Spent account</p>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+     {% if messages %}
+      {% for category, message in messages %}
+         <div class="flash flash-{{ category }}">{{ message }}</div>
+       {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+
+        <form method="POST" action="{{ url_for('auth_bp.login') }}" class="login-form">
+
+            <!-- CSRF Token -->
+            {{ form.hidden_tag() }}
+
+            <!-- Username Field -->
+            <div class="form-group">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-input") }}
+                {% if form.username.errors %}
+                    <ul class="error-list">
+                        {% for error in form.username.errors %}
+                            <li class="error">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-input") }}
+                {% if form.password.errors %}
+                    <ul class="error-list">
+                        {% for error in form.password.errors %}
+                            <li class="error">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+                {{ form.submit(class="btn-submit") }}
+            </div>
+
+        </form>
+
+       <div class="links">
+         <a href="{{ url_for('auth_bp.reset_password_request') }}" class="forgot">Forgot password?</a>
+         <a href="{{ url_for('auth_bp.register') }}" class="register">Don't have an account? Register here</a>
+         <a href="{{ url_for('auth_bp.index') }}" class="back">Back</a>
+       </div>
+
+    </div>
+</div>
+
+</body>
+</html>
